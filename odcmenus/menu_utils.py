@@ -12,6 +12,7 @@ from mathutils import Vector, Matrix
 from bpy_extras.image_utils import load_image
 
 #Addon imports :
+from Addon_utils.font_compat import set_font_size
 
 
 def scale_vec_mult(a,b):
@@ -280,7 +281,7 @@ def blf_text_wrap(string, wrap, font, size, dpi, x, y):
     else:
         string += ' '*int(fmod(len(string), wrap))
             
-    blf.size(font, size, dpi)
+    set_font_size(font, size, dpi)
     dimension = blf.dimensions(0, string[0:wrap-1])
 
     for i in range(0,math.ceil(len(string)/wrap)):
