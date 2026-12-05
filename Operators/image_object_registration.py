@@ -50,6 +50,7 @@ import blf
 from mathutils import Vector, Matrix
 from bpy_extras.view3d_utils import location_3d_to_region_2d, region_2d_to_location_3d, region_2d_to_origin_3d, region_2d_to_vector_3d
 import bpy_extras
+from Addon_utils.font_compat import set_font_size
 
 #BGL wrappers/utils
 def draw_line_3d(color, start, end, width=1):
@@ -73,7 +74,7 @@ def draw_typo_2d(color, text):
     # draw some text
     bgl.glColor4f(*color)
     blf.position(font_id, 20, 70, 0)
-    blf.size(font_id, 20, 72)
+    set_font_size(font_id, 20, 72)
     blf.draw(font_id, text)
 
 #### MATRIX CAMER MATH HELPERS

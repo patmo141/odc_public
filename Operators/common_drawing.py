@@ -39,6 +39,7 @@ from bpy_extras.view3d_utils import location_3d_to_region_2d, region_2d_to_vecto
 
 #Addon imports :
 from Addon_utils.common_utilities import dprint
+from Addon_utils.font_compat import set_font_size
 
 
 
@@ -118,7 +119,7 @@ def draw_3d_points_and_index(context, points, color, size):
             continue
     
     bgl.glEnd()
-    blf.size(0, 14, 72)
+    set_font_size(0, 14, 72)
     for i, coord in enumerate(points_2d):
         blf.position(0,coord[0]+3, coord[1]+3, 0)
         blf.draw(0,str(i))

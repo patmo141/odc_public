@@ -17,6 +17,7 @@ from mathutils import Vector
 from mathutils.geometry import intersect_line_plane, intersect_point_line
 
 #Addon imports :
+from Addon_utils.font_compat import set_font_size
 import Addon_utils.common_utilities
 import Operators.common_drawing
 
@@ -41,15 +42,15 @@ class TextBox(object):
         self.collapsed_msg = "Click for Help"
 
         self.text_size = 12
-        self.text_dpi = context.user_preferences.system.dpi
-        blf.size(0, self.text_size, self.text_dpi)
+        self.text_dpi = context.preferences.system.dpi
+        set_font_size(0, self.text_size, self.text_dpi)
         self.line_height = blf.dimensions(0, 'A')[1]
         self.raw_text = message
         self.text_lines = []
         self.format_and_wrap_text()
         
     def hover(self,mouse_x, mouse_y):
-        regOverlap = bpy.context.user_preferences.system.use_region_overlap
+        regOverlap = bpy.context.preferences.system.use_region_overlap
         if regOverlap == True:
             tPan = self.discover_panel_width_and_location('TOOL_PROPS')
             nPan = self.discover_panel_width_and_location('UI')
@@ -237,24 +238,24 @@ class TextBox(object):
         return
     
     def draw(self):
-        regOverlap = bpy.context.user_preferences.system.use_region_overlap
+        regOverlap = bpy.context.preferences.system.use_region_overlap
         
-        bgcol = bpy.context.user_preferences.themes[0].user_interface.wcol_menu_item.inner
+        bgcol = bpy.context.preferences.themes[0].user_interface.wcol_menu_item.inner
         bgR = bgcol[0]
         bgG = bgcol[1]
         bgB = bgcol[2]
         bgA = .5
         bg_color = (bgR, bgG, bgB, bgA)
         
-        txtcol = bpy.context.user_preferences.themes[0].user_interface.wcol_menu_item.text
+        txtcol = bpy.context.preferences.themes[0].user_interface.wcol_menu_item.text
         txR = txtcol[0]
         txG = txtcol[1]
         txB = txtcol[2]
         txA = .9
         txt_color = (txR, txG, txB, txA)
         
-        bordcol = bpy.context.user_preferences.themes[0].user_interface.wcol_menu_item.outline
-        hover_color = bpy.context.user_preferences.themes[0].user_interface.wcol_menu_item.inner_sel
+        bordcol = bpy.context.preferences.themes[0].user_interface.wcol_menu_item.outline
+        hover_color = bpy.context.preferences.themes[0].user_interface.wcol_menu_item.inner_sel
         bordR = bordcol[0]
         bordG = bordcol[1]
         bordB = bordcol[2]
@@ -287,8 +288,8 @@ class TextBox(object):
         common_drawing.draw_outline_or_region('GL_POLYGON', outline, bg_color)
         common_drawing.draw_outline_or_region('GL_LINE_LOOP', outline, border_color)
         
-        dpi = bpy.context.user_preferences.system.dpi
-        blf.size(0, self.text_size, dpi)
+        dpi = bpy.context.preferences.system.dpi
+        set_font_size(0, self.text_size, dpi)
         
         if self.is_collapsed:
             txt_x = left + self.border
